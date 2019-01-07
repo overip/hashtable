@@ -107,8 +107,8 @@ print is_item_in_hash_table(2032127878, my_hash_map1)
 
 # Mid-Square Hash Function
 def mid_square_based_hash_function(item, hash_table_size): # I decided to deal with collisions using lists to host more than one value on the same hash map position (i.e. 94 would create a collision)
-    if item < 9 and item > 99:  # If item to be hashed isnt between 10 and 99
-        return "The value to be hashed must be between 10 and 99" # Exit the function
+    if item < 9 or item > 99:  # If item to be hashed isnt between 10 and 99
+        return -1 # Exit the function
     squared_item = item * item
     item_string = str(squared_item)
     # Get the mid-digits of the squared value
@@ -127,18 +127,22 @@ def mid_square_based_hash_function(item, hash_table_size): # I decided to deal w
         return result
 
 # Preparing variables
-another_list = [54, 26, 93, 17, 77, 31, 94]
+another_list = [1, 54, 26, 93, 17, 77, 31, 94]
 my_hash_map2 = [[] for i in range(11)] # Use always prime numbers for hashmap size
 
 # Insertion operation
 for item in another_list:
     hash2 = mid_square_based_hash_function(item, len(my_hash_map2))
-    my_hash_map2[hash2].append(item)
+    if hash2 == -1:
+        print "The value to be hashed must be between 10 and 99"
+    else:
+        my_hash_map2[hash2].append(item)
 
 # Visualize hash map
 print my_hash_map2
 
 # Search operation
+print is_item_in_hash_table(1, my_hash_map2)
 print is_item_in_hash_table(93, my_hash_map2)
 print is_item_in_hash_table(96, my_hash_map2)
 print is_item_in_hash_table(94, my_hash_map2)
