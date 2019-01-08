@@ -1,2 +1,2 @@
-# hashtable
-Hashtable implementation using chaining for collision resolution
+# Hashtable
+Hashtable implementations using Folding and Mid-Squared tecniques in combination with Chaining for collision resolution.
